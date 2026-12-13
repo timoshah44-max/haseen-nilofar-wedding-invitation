@@ -93,6 +93,7 @@
       pointer-events: none;
     }
     .top-actions button { pointer-events: auto; }
+    .music-controls { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -111,6 +112,19 @@
     .pill:hover { background: white; }
     .sound-pill { color: #fff4d8; background: #50121fe8; }
     .sound-pill:hover { color: white; background: var(--wine-dark); }
+    .volume-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 9px;
+      border: 1px solid #bd985388;
+      border-radius: 99px;
+      color: #fff4d8;
+      background: #50121fe8;
+      font: 700 9px/1 Arial, sans-serif;
+    }
+    .volume-pill input { width: 58px; height: 18px; margin: 0; accent-color: var(--gold-light); cursor: pointer; }
     .cover {
       position: absolute;
       z-index: 20;
@@ -534,7 +548,10 @@
       <div class="petals" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
       <div class="top-actions">
         <button type="button" class="pill" id="replayButton" aria-label="Replay the invitation opening">↺ <span>Replay</span></button>
-        <button type="button" class="pill sound-pill" id="soundButton" aria-label="Play or pause the original instrumental wedding melody" aria-pressed="false"><span id="soundIcon">♪</span><span id="soundText">Music off</span></button>
+        <div class="music-controls">
+          <button type="button" class="pill sound-pill" id="soundButton" aria-label="Mute or play the wedding naat" aria-pressed="false"><span id="soundIcon">♪</span><span id="soundText">Naat on open</span></button>
+          <label class="volume-pill" for="volumeControl"><span>VOL</span><input id="volumeControl" type="range" min="0" max="100" value="90" aria-label="Naat volume"></label>
+        </div>
       </div>
       <section class="cover" id="cover" aria-label="Open the wedding invitation">
         <div class="cover-doors" aria-hidden="true"><div class="door door-left"></div><div class="door door-right"></div></div>
@@ -545,7 +562,7 @@
           <h1>Haseen <i>&amp;</i> Nilofar</h1>
           <p class="cover-date">05 &amp; 07 APRIL 2027</p>
           <button type="button" class="wax-seal" id="openInvite" aria-label="Open invitation">H&amp;N</button>
-          <p class="cover-hint"><span aria-hidden="true">⌄</span>Tap the seal to open</p>
+          <p class="cover-hint"><span aria-hidden="true">⌄</span>Tap the seal to open &amp; hear the Naat</p>
           <p class="cover-hint" style="margin-top:11px;font:italic 13px Georgia,serif;letter-spacing:0;text-transform:none;color:#f2dfbd">Two families, one blessed journey</p>
         </div>
       </section>
@@ -719,6 +736,7 @@
           <button type="button" class="button light" id="shareButton" style="margin-top:12px">↗ Share this invitation</button>
         </footer>
       </div>
+      <audio id="weddingNaat" src="wedding_nasheed.mp3" preload="auto" loop></audio>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
   </div>
@@ -731,10 +749,12 @@
       function openCover() {
         if (coverOpened) return;
         coverOpened = true;
+        startNaat();
         cover.classList.add("is-open");
         window.setTimeout(() => { cover.hidden = true; }, 2200);
       }
       function replayCover() {
+        stopNaat();
         cover.hidden = false;
         coverOpened = false;
         cover.classList.remove("is-open");
@@ -894,127 +914,51 @@
         }
       });
 
-      let audioContext = null;
       let soundOn = false;
-      let melodyTimer = null;
-      let suspendTimer = null;
-      let activeNotes = [];
-      let droneOscillators = [];
       const soundButton = document.getElementById("soundButton");
-      const arabesqueMelody = [
-        [587.33, .75], [622.25, .5], [739.99, .75], [783.99, 1],
-        [739.99, .5], [622.25, .5], [587.33, 1], [440, .75],
-        [466.16, .5], [523.25, .75], [466.16, .5], [440, 1],
-        [392, .75], [369.99, .5], [311.13, .75], [293.66, 1]
-      ];
-      const beatLength = 60 / 76;
+      const weddingNaat = document.getElementById("weddingNaat");
+      const volumeControl = document.getElementById("volumeControl");
+      let playbackAttempt = 0;
+      weddingNaat.volume = Number(volumeControl.value) / 100;
 
-      function playNote(frequency, start, duration) {
-        const oscillator = audioContext.createOscillator();
-        const overtone = audioContext.createOscillator();
-        const volume = audioContext.createGain();
-        const overtoneVolume = audioContext.createGain();
-        const end = start + duration * .88;
-        oscillator.type = "triangle";
-        oscillator.frequency.setValueAtTime(frequency, start);
-        overtone.type = "sine";
-        overtone.frequency.setValueAtTime(frequency * 2, start);
-        volume.gain.setValueAtTime(.0001, start);
-        volume.gain.exponentialRampToValueAtTime(.021, start + .035);
-        volume.gain.exponentialRampToValueAtTime(.0001, end);
-        overtoneVolume.gain.setValueAtTime(.0001, start);
-        overtoneVolume.gain.exponentialRampToValueAtTime(.004, start + .04);
-        overtoneVolume.gain.exponentialRampToValueAtTime(.0001, end);
-        oscillator.connect(volume);
-        volume.connect(audioContext.destination);
-        overtone.connect(overtoneVolume);
-        overtoneVolume.connect(audioContext.destination);
-        oscillator.start(start);
-        overtone.start(start);
-        oscillator.stop(end + .02);
-        overtone.stop(end + .02);
-        const note = { oscillator, overtone };
-        activeNotes.push(note);
-        oscillator.addEventListener("ended", () => {
-          activeNotes = activeNotes.filter(active => active !== note);
-        }, { once: true });
-      }
-
-      function startDrone() {
-        [146.83, 220].forEach((frequency, index) => {
-          const oscillator = audioContext.createOscillator();
-          const volume = audioContext.createGain();
-          const start = audioContext.currentTime;
-          oscillator.type = "sine";
-          oscillator.frequency.value = frequency;
-          volume.gain.setValueAtTime(.0001, start);
-          volume.gain.exponentialRampToValueAtTime(index === 0 ? .006 : .003, start + 1.2);
-          oscillator.connect(volume);
-          volume.connect(audioContext.destination);
-          oscillator.start(start);
-          droneOscillators.push({ oscillator, volume });
-        });
-      }
-
-      function scheduleMelody() {
-        if (!soundOn || !audioContext) return;
-        const phraseStart = audioContext.currentTime + .08;
-        let beat = 0;
-        arabesqueMelody.forEach(([frequency, beats]) => {
-          playNote(frequency, phraseStart + beat * beatLength, beats * beatLength);
-          beat += beats;
-        });
-        melodyTimer = window.setTimeout(scheduleMelody, beat * beatLength * 1000);
-      }
-
-      function stopMelody() {
-        soundOn = false;
-        window.clearTimeout(melodyTimer);
-        activeNotes.forEach(({ oscillator, overtone }) => {
-          oscillator.stop();
-          overtone.stop();
-        });
-        activeNotes = [];
-        const now = audioContext.currentTime;
-        droneOscillators.forEach(({ oscillator, volume }) => {
-          volume.gain.cancelScheduledValues(now);
-          volume.gain.setTargetAtTime(.0001, now, .025);
-          oscillator.stop(now + .14);
-        });
-        droneOscillators = [];
-        suspendTimer = window.setTimeout(() => {
-          if (!soundOn && audioContext.state === "running") audioContext.suspend();
-        }, 170);
-      }
-
-      async function startMelody() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) {
-          showToast("Audio is not supported in this browser");
-          return;
-        }
-        try {
-          if (!audioContext) audioContext = new AudioContextClass();
-          window.clearTimeout(suspendTimer);
-          await audioContext.resume();
-          soundOn = true;
-          startDrone();
-          scheduleMelody();
-        } catch {
-          soundOn = false;
-          showToast("The melody could not start in this browser");
-        }
-      }
-
-      soundButton.addEventListener("click", async () => {
-        if (soundOn) {
-          stopMelody();
-        } else {
-          await startMelody();
-        }
+      function updateSoundButton() {
         document.getElementById("soundIcon").textContent = soundOn ? "♫" : "♪";
-        document.getElementById("soundText").textContent = soundOn ? "Music on" : "Music off";
+        document.getElementById("soundText").textContent = soundOn ? "Naat on" : (coverOpened ? "Play Naat" : "Naat on open");
+        soundButton.setAttribute("aria-label", soundOn ? "Mute the wedding naat" : "Play the wedding naat");
         soundButton.setAttribute("aria-pressed", String(soundOn));
+      }
+
+      function startNaat() {
+        const attempt = ++playbackAttempt;
+        weddingNaat.volume = Number(volumeControl.value) / 100;
+        const playback = weddingNaat.play();
+        playback.then(() => {
+          if (attempt !== playbackAttempt) return;
+          soundOn = true;
+          updateSoundButton();
+        }).catch(() => {
+          if (attempt !== playbackAttempt) return;
+          soundOn = false;
+          updateSoundButton();
+          showToast("Tap Play Naat to start the audio");
+        });
+      }
+
+      function stopNaat() {
+        playbackAttempt += 1;
+        soundOn = false;
+        weddingNaat.pause();
+        weddingNaat.currentTime = 0;
+        updateSoundButton();
+      }
+
+      volumeControl.addEventListener("input", () => {
+        weddingNaat.volume = Number(volumeControl.value) / 100;
+      });
+
+      soundButton.addEventListener("click", () => {
+        if (soundOn) stopNaat();
+        else startNaat();
       });
     })();
   </script>
