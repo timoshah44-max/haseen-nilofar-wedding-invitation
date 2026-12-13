@@ -90,6 +90,13 @@
       font-style: italic;
       font-size: 34px;
     }
+    .couple-illustration {
+      display: block;
+      width: min(250px, 68%);
+      height: auto;
+      margin: 8px auto 12px;
+      filter: drop-shadow(0 10px 18px #641d2a20);
+    }
     .cover-overline, .eyebrow {
       color: var(--gold);
       text-transform: uppercase;
@@ -163,6 +170,12 @@
     }
     .bismillah { margin: 15px 0 6px; color: var(--wine); font-size: 21px; }
     .hero-intro { max-width: 460px; margin: 23px auto; color: var(--muted); font-style: italic; line-height: 1.8; }
+    .hero-couple-line {
+      display: block;
+      width: 190px;
+      height: 72px;
+      margin: -8px auto 12px;
+    }
     .couple { display: grid; justify-items: center; gap: 4px; }
     .role {
       margin-top: 10px;
@@ -318,7 +331,36 @@
       <div class="cover-inner">
         <p class="cover-overline">In the name of Allah, the Most Gracious</p>
         <p lang="ar" dir="rtl" class="bismillah" style="color:#f3dfb9">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <div class="cover-mark" aria-hidden="true">H <span style="font-size:20px">&amp;</span> N</div>
+        <svg class="couple-illustration" viewBox="0 0 300 220" role="img" aria-label="Illustration of Haseen and Nilofar" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6e0aa"/>
+              <stop offset="1" stop-color="#b99251"/>
+            </linearGradient>
+            <linearGradient id="dressRose" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a94f62"/>
+              <stop offset="1" stop-color="#641d2a"/>
+            </linearGradient>
+          </defs>
+          <path d="M38 194V82C38 34 76 8 150 8s112 26 112 74v112" fill="none" stroke="url(#archGold)" stroke-width="3"/>
+          <path d="M49 194V84c0-40 32-64 101-64s101 24 101 64v110" fill="none" stroke="#e8cf9b" stroke-width="1" stroke-dasharray="4 7" opacity=".7"/>
+          <circle cx="118" cy="70" r="17" fill="#641d2a"/>
+          <path d="M103 67c2-20 30-27 38-6-7-7-20-10-38 6Z" fill="#39131c"/>
+          <path d="M109 86c-18 8-26 25-28 58h74c-2-33-10-50-28-58Z" fill="#641d2a"/>
+          <path d="M103 91l15 19 15-19" fill="none" stroke="#e8cf9b" stroke-width="3"/>
+          <path d="M100 137h38l15 57H85Z" fill="#641d2a"/>
+          <circle cx="190" cy="70" r="18" fill="#641d2a"/>
+          <path d="M169 67c0-25 43-27 43 2 0 12-4 21-11 28h-21c-7-7-11-17-11-30Z" fill="#39131c"/>
+          <path d="M173 91c-24 10-29 31-31 58h96c-2-27-7-48-31-58Z" fill="url(#dressRose)"/>
+          <path d="M173 98c8 8 27 8 35 0" fill="none" stroke="#e8cf9b" stroke-width="3"/>
+          <path d="M142 149c19 10 31 23 32 45h31c-1-22-13-35-32-45" fill="url(#dressRose)" opacity=".95"/>
+          <path d="M150 194h-70c10-23 25-45 20-57 22 17 45 31 50 57Z" fill="#641d2a" opacity=".82"/>
+          <path d="M150 194h70c-10-23-25-45-20-57-22 17-45 31-50 57Z" fill="#641d2a" opacity=".82"/>
+          <path d="M150 124c-11 8-17 18-18 29" fill="none" stroke="#e8cf9b" stroke-width="2"/>
+          <path d="M150 124c11 8 17 18 18 29" fill="none" stroke="#e8cf9b" stroke-width="2"/>
+          <circle cx="150" cy="155" r="8" fill="#b99251" stroke="#f6e0aa" stroke-width="2"/>
+          <path d="M150 147c-8-8-16-2-10 6 3 4 7 7 10 10 3-3 7-6 10-10 6-8-2-14-10-6Z" fill="#f6e0aa"/>
+        </svg>
         <h1>Haseen <i style="color:#e8cf9b">&amp;</i> Nilofar</h1>
         <p class="cover-overline">A Nikah Invitation</p>
         <p class="cover-date">MONDAY, 05 APRIL &nbsp;·&nbsp; WEDNESDAY, 07 APRIL 2027</p>
@@ -331,6 +373,16 @@
         <p lang="ar" dir="rtl" class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <p class="eyebrow">With gratitude and the blessings of our elders</p>
         <p class="hero-intro">The Khan and Ahmed families joyfully invite you to celebrate the Nikah of</p>
+        <svg class="hero-couple-line" viewBox="0 0 220 82" role="img" aria-label="Decorative couple illustration" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 74V38C18 15 38 4 61 4h98c23 0 43 11 43 34v36" fill="none" stroke="#b99251" stroke-width="2"/>
+          <circle cx="88" cy="28" r="8" fill="#641d2a"/>
+          <path d="M79 38c-10 6-13 17-14 36h46c-1-19-4-30-14-36Z" fill="#641d2a"/>
+          <circle cx="132" cy="28" r="9" fill="#641d2a"/>
+          <path d="M122 38c-12 6-14 17-15 36h50c-1-19-3-30-15-36Z" fill="#8d3545"/>
+          <path d="M110 55c-8 5-13 12-15 19h30c-2-7-7-14-15-19Z" fill="#641d2a"/>
+          <path d="M110 48v15" stroke="#e8cf9b" stroke-width="2"/>
+          <circle cx="110" cy="48" r="4" fill="#b99251"/>
+        </svg>
         <div class="couple">
           <span class="role">The Groom</span>
           <h2>Haseen Ahmed Khan</h2>
