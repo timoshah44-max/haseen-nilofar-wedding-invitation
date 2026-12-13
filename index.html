@@ -504,19 +504,7 @@
     .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
     .scratch-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font: 10px Arial, sans-serif; }
     .text-button { padding: 5px; border: 0; color: var(--wine); background: transparent; font: 700 10px Arial, sans-serif; text-decoration: underline; cursor: pointer; }
-    .dua-card, .personal-card { padding: 21px 17px; text-align: center; }
-    .personal-entry { display: flex; gap: 7px; margin-top: 12px; }
-    .text-input {
-      flex: 1;
-      min-width: 0;
-      min-height: 40px;
-      padding: 10px 12px;
-      border: 1px solid #bd985366;
-      border-radius: 99px;
-      color: var(--wine);
-      background: #fffaf8;
-      font: 11px Arial, sans-serif;
-    }
+    .dua-card { padding: 21px 17px; text-align: center; }
     .night-sky-card {
       margin-top: 13px;
       padding: 18px 15px;
@@ -547,13 +535,8 @@
     .ticket-line { display: flex; justify-content: space-between; gap: 10px; }
     .ticket-line strong { color: var(--wine); text-align: right; }
     .ticket-perforation { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 15px; border-top: 2px dashed #bd985366; background: #fff7f5; color: var(--muted); font: 10px/1.4 Arial, sans-serif; }
-    .personal-greeting { display: none; width: fit-content; max-width: 100%; margin: 0 auto 10px; padding: 6px 12px; border: 1px solid #bd985377; border-radius: 99px; color: #795b27; background: #fff8e9; font: 700 10px Arial, sans-serif; }
-    .personal-greeting.is-visible { display: block; }
-    .personal-card p { margin: 5px 0 12px; color: var(--muted); font: 11px/1.6 Arial, sans-serif; }
-    .personal-card .button { flex: 0 0 auto; }
     .dua-copy { margin: 0; color: var(--wine); font-size: 15px; font-style: italic; line-height: 1.7; }
     .dua-note { margin: 9px 0 0; color: var(--muted); font: 10px/1.6 Arial, sans-serif; }
-    .personal-card { padding: 21px 17px; text-align: center; }
     .venue-panel { padding: 19px; }
     .venue-tabs { display: flex; gap: 5px; padding: 4px; border: 1px solid #bd985344; border-radius: 99px; background: var(--rose); }
     .venue-tabs button { flex: 1; min-height: 36px; border: 0; border-radius: 99px; color: var(--wine); background: transparent; font: 700 10px Arial, sans-serif; cursor: pointer; }
@@ -678,12 +661,10 @@
     .invitation.disco-mode .hero::before { border-color: #ecd39e77; }
     .invitation.disco-mode .name,
     .invitation.disco-mode .section-heading h2,
-    .invitation.disco-mode .personal-card h2,
     .invitation.disco-mode .dua-copy,
     .invitation.disco-mode .family-line,
     .invitation.disco-mode .ticket-lines strong { color: #ffe49e; }
     .invitation.disco-mode .family-detail,
-    .invitation.disco-mode .personal-card p,
     .invitation.disco-mode .scratch-actions { color: #e7d2a8; }
     .invitation.disco-mode .event-card,
     .invitation.disco-mode .date-reveal-inner,
@@ -731,7 +712,6 @@
       .top-actions { left: 8px; right: 8px; }
       .pill { padding-inline: 9px; }
       .section { padding-inline: 13px; }
-      .personal-entry { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -780,7 +760,6 @@
           <span class="crescent" aria-hidden="true">☾</span>
           <p lang="ar" dir="rtl" class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p class="eyebrow">In the name of Allah, the Most Gracious</p>
-          <p class="personal-greeting" id="personalGreeting" aria-live="polite"></p>
           <p class="hero-lead">With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you to celebrate the Nikah of</p>
           <div class="opening-scratch" id="openingScratch">
             <div class="opening-scratch-message">
@@ -1017,23 +996,11 @@
           </div>
         </section>
 
-        <section class="section" aria-labelledby="personal-heading">
-          <div class="personal-card card">
-            <p class="eyebrow">A special welcome</p>
-            <h2 class="section-heading" id="personal-heading" style="margin-top:5px;color:var(--wine);font-size:23px;font-weight:500">Personalize an invitation</h2>
-            <p>Add a guest’s name to create a personal welcome. No guest list is stored; the name is part of the link you choose to share.</p>
-            <div class="personal-entry">
-              <input class="text-input" id="guestNameInput" type="text" maxlength="50" placeholder="Guest or family name" aria-label="Guest or family name">
-              <button type="button" class="button" id="makeGuestLink">Create invite link</button>
-            </div>
-            <button type="button" class="button light" id="copyGuestLink" style="margin-top:10px">Copy personalized invite link</button>
-          </div>
-        </section>
-
         <footer class="footer">
           <div class="footer-seal" aria-hidden="true">H&amp;N</div>
           <p class="closing">“And We created you in pairs.” (Qur’an 78:8)</p>
           <p>Looking forward to your gracious presence and heartfelt duas.</p>
+          <p>This invitation is free to open; guests do not need a GitHub account.</p>
           <p class="family">Khan &amp; Ahmed Families</p>
           <button type="button" class="button light" id="shareButton" style="margin-top:12px">↗ Share this invitation</button>
         </footer>
@@ -1369,50 +1336,6 @@
         launchConfetti();
       });
 
-      const guestGreeting = document.getElementById("personalGreeting");
-      const guestNameInput = document.getElementById("guestNameInput");
-      let guestName = (new URLSearchParams(window.location.search).get("to") || "").trim().slice(0, 50);
-      function displayGuestName(name) {
-        guestName = name.trim().slice(0, 50);
-        if (guestName) {
-          guestGreeting.textContent = `Warmest welcome, ${guestName}`;
-          guestGreeting.classList.add("is-visible");
-          guestNameInput.value = guestName;
-        } else {
-          guestGreeting.textContent = "";
-          guestGreeting.classList.remove("is-visible");
-        }
-      }
-      displayGuestName(guestName);
-      document.getElementById("makeGuestLink").addEventListener("click", () => {
-        const name = guestNameInput.value.trim().slice(0, 50);
-        if (!name) {
-          showToast("Enter a guest or family name first");
-          guestNameInput.focus();
-          return;
-        }
-        displayGuestName(name);
-        const url = new URL(window.location.href);
-        url.searchParams.set("to", name);
-        window.history.replaceState({}, "", url);
-        showToast(`Personal welcome ready for ${name}`);
-      });
-      document.getElementById("copyGuestLink").addEventListener("click", async () => {
-        if (!guestName) {
-          showToast("Create a personalized invite link first");
-          guestNameInput.focus();
-          return;
-        }
-        const url = new URL(window.location.href);
-        url.searchParams.set("to", guestName);
-        try {
-          await navigator.clipboard.writeText(url.toString());
-          showToast("Personalized invitation link copied!");
-        } catch {
-          showToast(url.toString());
-        }
-      });
-
       document.getElementById("copyAddress").addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(venues[venueIndex].address);
@@ -1439,7 +1362,8 @@
         showToast("Calendar invitation downloaded");
       });
       document.getElementById("shareButton").addEventListener("click", async () => {
-        const shareData = { title: document.title, text: "Join us to celebrate Haseen & Nilofar!", url: window.location.href };
+        const invitationUrl = new URL("./", window.location.href).toString();
+        const shareData = { title: document.title, text: "Join us to celebrate Haseen & Nilofar!", url: invitationUrl };
         if (navigator.share) {
           try { await navigator.share(shareData); } catch (error) {
             if (error.name !== "AbortError") showToast("Unable to share right now");
@@ -1447,10 +1371,10 @@
           return;
         }
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          await navigator.clipboard.writeText(invitationUrl);
           showToast("Invitation link copied!");
         } catch {
-          showToast(window.location.href);
+          showToast(invitationUrl);
         }
       });
 
