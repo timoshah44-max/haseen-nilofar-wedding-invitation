@@ -838,6 +838,7 @@
       <div class="petals" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
       <div class="top-actions">
         <button type="button" class="pill" id="replayButton" aria-label="Replay the invitation opening">↺ <span>Replay</span></button>
+        <button type="button" class="pill" id="naatActionButton" aria-label="Play the wedding Naat">♫ Play Naat</button>
       </div>
       <button type="button" class="disco-toggle" id="discoToggle" aria-label="Turn on black and gold celebration lights" aria-pressed="false">✦ <span id="discoLabel">Celebration lights</span></button>
       <div class="disco-stage" aria-hidden="true">
@@ -1592,8 +1593,15 @@
 
       let soundOn = false;
       const weddingNaat = document.getElementById("weddingNaat");
+      const naatActionButton = document.getElementById("naatActionButton");
       let playbackAttempt = 0;
       weddingNaat.volume = 0.9;
+
+      function updateNaatButton() {
+        naatActionButton.textContent = soundOn ? "♫ Naat playing" : "▶ Play Naat";
+        naatActionButton.disabled = soundOn;
+        naatActionButton.setAttribute("aria-label", soundOn ? "Wedding Naat is playing" : "Play the wedding Naat");
+      }
 
       function startNaat(celebrate = true) {
         const attempt = ++playbackAttempt;
@@ -1601,16 +1609,21 @@
         playback.then(() => {
           if (attempt !== playbackAttempt) return;
           soundOn = true;
+          updateNaatButton();
           setDiscoLights(true);
           if (celebrate) launchConfetti();
         }).catch(() => {
           if (attempt !== playbackAttempt) return;
           soundOn = false;
+          updateNaatButton();
           setDiscoLights(false);
-          showToast("Autoplay was blocked. Tap the invitation to start the Naat.");
+          showToast("Autoplay was blocked. Tap Play Naat to start the audio.");
         });
       }
 
+      naatActionButton.addEventListener("click", () => {
+        if (!soundOn) startNaat();
+      });
       startNaat(false);
     })();
   </script>
