@@ -93,7 +93,6 @@
       pointer-events: none;
     }
     .top-actions button { pointer-events: auto; }
-    .music-controls { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -110,21 +109,6 @@
       cursor: pointer;
     }
     .pill:hover { background: white; }
-    .sound-pill { color: #fff4d8; background: #50121fe8; }
-    .sound-pill:hover { color: white; background: var(--wine-dark); }
-    .volume-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 6px 9px;
-      border: 1px solid #bd985388;
-      border-radius: 99px;
-      color: #fff4d8;
-      background: #50121fe8;
-      font: 700 9px/1 Arial, sans-serif;
-    }
-    .volume-pill input { width: 58px; height: 18px; margin: 0; accent-color: var(--gold-light); cursor: pointer; }
     .cover {
       position: absolute;
       z-index: 20;
@@ -838,9 +822,6 @@
       .hero { margin-top: 45px; }
     }
     @media (max-width: 360px) {
-      .music-controls { gap: 4px; }
-      .volume-pill { gap: 4px; padding: 6px; }
-      .volume-pill input { width: 44px; }
       .top-actions { left: 8px; right: 8px; }
       .pill { padding-inline: 9px; }
       .section { padding-inline: 13px; }
@@ -857,10 +838,6 @@
       <div class="petals" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
       <div class="top-actions">
         <button type="button" class="pill" id="replayButton" aria-label="Replay the invitation opening">↺ <span>Replay</span></button>
-        <div class="music-controls">
-          <button type="button" class="pill sound-pill" id="soundButton" aria-label="Mute or play the wedding naat" aria-pressed="false"><span id="soundIcon">♪</span><span id="soundText">Naat on open</span></button>
-          <label class="volume-pill" for="volumeControl"><span>VOL</span><input id="volumeControl" type="range" min="0" max="100" value="90" aria-label="Naat volume"></label>
-        </div>
       </div>
       <button type="button" class="disco-toggle" id="discoToggle" aria-label="Turn on black and gold celebration lights" aria-pressed="false">✦ <span id="discoLabel">Celebration lights</span></button>
       <div class="disco-stage" aria-hidden="true">
@@ -1213,7 +1190,6 @@
         }, 7200));
       }
       function replayCover() {
-        stopNaat();
         revealTimers.forEach(timer => window.clearTimeout(timer));
         revealTimers = [];
         cover.hidden = false;
@@ -1615,55 +1591,26 @@
       });
 
       let soundOn = false;
-      const soundButton = document.getElementById("soundButton");
       const weddingNaat = document.getElementById("weddingNaat");
-      const volumeControl = document.getElementById("volumeControl");
       let playbackAttempt = 0;
-      weddingNaat.volume = Number(volumeControl.value) / 100;
-
-      function updateSoundButton() {
-        document.getElementById("soundIcon").textContent = soundOn ? "♫" : "♪";
-        document.getElementById("soundText").textContent = soundOn ? "Naat on" : (coverOpened ? "Play Naat" : "Naat on open");
-        soundButton.setAttribute("aria-label", soundOn ? "Mute the wedding naat" : "Play the wedding naat");
-        soundButton.setAttribute("aria-pressed", String(soundOn));
-      }
+      weddingNaat.volume = 0.9;
 
       function startNaat(celebrate = true) {
         const attempt = ++playbackAttempt;
-        weddingNaat.volume = Number(volumeControl.value) / 100;
         const playback = weddingNaat.play();
         playback.then(() => {
           if (attempt !== playbackAttempt) return;
           soundOn = true;
-          updateSoundButton();
           setDiscoLights(true);
           if (celebrate) launchConfetti();
         }).catch(() => {
           if (attempt !== playbackAttempt) return;
           soundOn = false;
-          updateSoundButton();
           setDiscoLights(false);
-          showToast("Autoplay was blocked. Tap the invitation or Naat button to start audio.");
+          showToast("Autoplay was blocked. Tap the invitation to start the Naat.");
         });
       }
 
-      function stopNaat() {
-        playbackAttempt += 1;
-        soundOn = false;
-        weddingNaat.pause();
-        weddingNaat.currentTime = 0;
-        updateSoundButton();
-        setDiscoLights(false);
-      }
-
-      volumeControl.addEventListener("input", () => {
-        weddingNaat.volume = Number(volumeControl.value) / 100;
-      });
-
-      soundButton.addEventListener("click", () => {
-        if (soundOn) stopNaat();
-        else startNaat();
-      });
       startNaat(false);
     })();
   </script>
