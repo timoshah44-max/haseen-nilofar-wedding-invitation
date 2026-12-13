@@ -1201,7 +1201,8 @@
         if (coverOpened) return;
         coverOpened = true;
         if (helpedMouse) cover.classList.add("is-helped");
-        startNaat();
+        openingNaatPending = true;
+        primeNaatForReveal();
         cover.classList.add("is-opening-story");
         revealTimers.push(window.setTimeout(() => {
           cover.classList.add("is-light");
@@ -1209,6 +1210,10 @@
         revealTimers.push(window.setTimeout(() => {
           cover.classList.remove("is-opening-story", "is-light");
           cover.classList.add("is-open");
+          if (openingNaatPending) {
+            openingNaatPending = false;
+            startNaatAfterReveal();
+          }
           revealTimers.push(window.setTimeout(() => { cover.hidden = true; }, 2200));
         }, 7200));
       }
@@ -1619,6 +1624,8 @@
       const weddingNaat = document.getElementById("weddingNaat");
       const volumeControl = document.getElementById("volumeControl");
       let playbackAttempt = 0;
+      let naatPrimedForReveal = false;
+      let openingNaatPending = false;
       weddingNaat.volume = Number(volumeControl.value) / 100;
 
       function updateSoundButton() {
@@ -1628,8 +1635,41 @@
         soundButton.setAttribute("aria-pressed", String(soundOn));
       }
 
+      function primeNaatForReveal() {
+        const attempt = ++playbackAttempt;
+        weddingNaat.volume = 0;
+        weddingNaat.play().then(() => {
+          if (attempt !== playbackAttempt) return;
+          naatPrimedForReveal = true;
+          soundOn = false;
+          updateSoundButton();
+          setDiscoLights(false);
+        }).catch(() => {
+          if (attempt !== playbackAttempt) return;
+          naatPrimedForReveal = false;
+          soundOn = false;
+          updateSoundButton();
+          setDiscoLights(false);
+        });
+      }
+
+      function startNaatAfterReveal() {
+        if (!naatPrimedForReveal || weddingNaat.paused) {
+          startNaat();
+          return;
+        }
+        weddingNaat.currentTime = 0;
+        weddingNaat.volume = Number(volumeControl.value) / 100;
+        naatPrimedForReveal = false;
+        soundOn = true;
+        updateSoundButton();
+        setDiscoLights(true);
+        launchConfetti();
+      }
+
       function startNaat() {
         const attempt = ++playbackAttempt;
+        naatPrimedForReveal = false;
         weddingNaat.volume = Number(volumeControl.value) / 100;
         const playback = weddingNaat.play();
         playback.then(() => {
@@ -1649,6 +1689,8 @@
 
       function stopNaat() {
         playbackAttempt += 1;
+        naatPrimedForReveal = false;
+        openingNaatPending = false;
         soundOn = false;
         weddingNaat.pause();
         weddingNaat.currentTime = 0;
@@ -1657,7 +1699,7 @@
       }
 
       volumeControl.addEventListener("input", () => {
-        weddingNaat.volume = Number(volumeControl.value) / 100;
+        weddingNaat.volume = openingNaatPending ? 0 : Number(volumeControl.value) / 100;
       });
 
       soundButton.addEventListener("click", () => {
