@@ -460,6 +460,107 @@
     .blessing h2 { margin: 5px 0 10px; color: white; font-size: 25px; font-weight: 500; }
     .blessing blockquote { position: relative; z-index: 1; margin: 0 auto 10px; color: #f6e8e4; font-size: 15px; font-style: italic; line-height: 1.7; }
     .blessing p { position: relative; z-index: 1; margin: 0; color: var(--gold-light); font: 10px/1.7 Arial, sans-serif; }
+    .scratch-card { padding: 21px 17px; text-align: center; }
+    .scratch-surface {
+      position: relative;
+      height: 145px;
+      margin-top: 13px;
+      overflow: hidden;
+      border: 1px solid #bd985377;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #fff8f1, #f3dfe2);
+    }
+    .scratch-message { display: grid; align-content: center; height: 100%; padding: 12px; }
+    .scratch-message p { margin: 5px 0; color: var(--wine); font-style: italic; line-height: 1.55; }
+    .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+    .scratch-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font: 10px Arial, sans-serif; }
+    .text-button { padding: 5px; border: 0; color: var(--wine); background: transparent; font: 700 10px Arial, sans-serif; text-decoration: underline; cursor: pointer; }
+    .dua-card, .personal-card { padding: 21px 17px; text-align: center; }
+    .preset-row, .color-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 12px; }
+    .preset, .color-choice {
+      min-height: 31px;
+      padding: 7px 10px;
+      border: 1px solid #bd985366;
+      border-radius: 99px;
+      color: var(--wine);
+      background: #faeff0;
+      font: 700 9px Arial, sans-serif;
+      cursor: pointer;
+    }
+    .color-choice[aria-pressed="true"] { box-shadow: 0 0 0 2px #bd985377; }
+    .color-choice[data-color="gold"] { background: #f4e3b8; }
+    .color-choice[data-color="burgundy"] { color: white; background: var(--wine); }
+    .color-choice[data-color="rose"] { background: #f1d0d5; }
+    .dua-entry, .personal-entry { display: flex; gap: 7px; margin-top: 12px; }
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 10px 12px;
+      border: 1px solid #bd985366;
+      border-radius: 99px;
+      color: var(--wine);
+      background: #fffaf8;
+      font: 11px Arial, sans-serif;
+    }
+    .night-sky-card {
+      margin-top: 13px;
+      padding: 18px 15px;
+      border: 1px solid var(--gold-light);
+      border-radius: 22px;
+      color: #fff8ed;
+      background: linear-gradient(160deg, #32101a, #641d2a 56%, #240c13);
+    }
+    .night-sky-card h3 { margin: 4px 0; color: white; font-size: 22px; font-weight: 500; }
+    .night-sky-card p { color: #f0dfc5; font: 10px/1.6 Arial, sans-serif; }
+    .sky-svg { display: block; width: 100%; margin-top: 12px; border: 1px solid #ecd39e44; border-radius: 14px; background: #16090e88; }
+    .sky-star { cursor: pointer; transition: r .2s ease, fill .2s ease; }
+    .sky-star:hover { r: 7px; }
+    .sky-status { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 9px; color: var(--gold-light); font: 10px Arial, sans-serif; }
+    .keepsake-card { overflow: hidden; border-radius: 22px; transition: transform .45s ease, box-shadow .45s ease; }
+    .keepsake-card.is-detached { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 16px 30px #721c2d22; }
+    .keepsake-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      color: #fff8ed;
+      background: linear-gradient(100deg, #50121f, #8b2b3c);
+    }
+    .keepsake-heading h3 { margin: 4px 0 0; font-size: 22px; font-weight: 500; }
+    .keepsake-seal { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--gold-light); border-radius: 50%; color: var(--gold-light); font-style: italic; }
+    .ticket-lines { display: grid; gap: 10px; padding: 16px; color: var(--muted); font: 10px Arial, sans-serif; }
+    .ticket-line { display: flex; justify-content: space-between; gap: 10px; }
+    .ticket-line strong { color: var(--wine); text-align: right; }
+    .ticket-perforation { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 15px; border-top: 2px dashed #bd985366; background: #fff7f5; color: var(--muted); font: 10px/1.4 Arial, sans-serif; }
+    .personal-greeting { display: none; width: fit-content; max-width: 100%; margin: 0 auto 10px; padding: 6px 12px; border: 1px solid #bd985377; border-radius: 99px; color: #795b27; background: #fff8e9; font: 700 10px Arial, sans-serif; }
+    .personal-greeting.is-visible { display: block; }
+    .personal-card p { margin: 5px 0 12px; color: var(--muted); font: 11px/1.6 Arial, sans-serif; }
+    .personal-card .button { flex: 0 0 auto; }
+    .lantern-field { position: absolute; z-index: 12; inset: 0; overflow: hidden; pointer-events: none; }
+    .floating-lantern {
+      position: absolute;
+      bottom: -70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 160px;
+      animation: lanternRise 5.5s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .floating-message {
+      max-width: 155px;
+      overflow: hidden;
+      padding: 5px 9px;
+      border: 1px solid var(--lantern-edge, var(--gold));
+      border-radius: 99px;
+      color: var(--lantern-ink, var(--wine));
+      background: var(--lantern-color, #f4e3b8);
+      font: 700 9px/1.3 Arial, sans-serif;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .floating-body { width: 25px; height: 34px; margin-top: 4px; border: 1px solid var(--lantern-edge, var(--gold)); border-radius: 8px 8px 4px 4px; background: var(--lantern-color, #f4e3b8); box-shadow: 0 0 18px var(--lantern-color, #f4e3b8); }
+    @keyframes lanternRise { 0% { transform: translateY(0) scale(.8); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-700px) translateX(10px); opacity: 0; } }
     .venue-panel { padding: 19px; }
     .venue-tabs { display: flex; gap: 5px; padding: 4px; border: 1px solid #bd985344; border-radius: 99px; background: var(--rose); }
     .venue-tabs button { flex: 1; min-height: 36px; border: 0; border-radius: 99px; color: var(--wine); background: transparent; font: 700 10px Arial, sans-serif; cursor: pointer; }
@@ -536,6 +637,15 @@
       .cover-date { margin-top: 6px; }
       .hero { margin-top: 45px; }
     }
+    @media (max-width: 360px) {
+      .music-controls { gap: 4px; }
+      .volume-pill { gap: 4px; padding: 6px; }
+      .volume-pill input { width: 44px; }
+      .top-actions { left: 8px; right: 8px; }
+      .pill { padding-inline: 9px; }
+      .section { padding-inline: 13px; }
+      .personal-entry { flex-direction: column; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -575,6 +685,7 @@
           <span class="crescent" aria-hidden="true">☾</span>
           <p lang="ar" dir="rtl" class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <p class="eyebrow">In the name of Allah, the Most Gracious</p>
+          <p class="personal-greeting" id="personalGreeting" aria-live="polite"></p>
           <p class="hero-lead">With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you to celebrate the Nikah of</p>
 
           <svg class="couple-art" viewBox="0 0 280 205" role="img" aria-label="An elegant bride and groom beneath a golden wedding arch" xmlns="http://www.w3.org/2000/svg">
@@ -728,6 +839,109 @@
           </div>
         </section>
 
+        <section class="section" aria-labelledby="scratch-heading">
+          <div class="scratch-card card">
+            <p class="eyebrow">A golden foil surprise</p>
+            <h2 class="section-heading" id="scratch-heading" style="margin-top:5px;color:var(--wine);font-size:23px;font-weight:500">Scratch for a family blessing</h2>
+            <p class="reveal-instruction">Rub or drag across the golden foil to uncover a heartfelt dua.</p>
+            <div class="scratch-surface">
+              <div class="scratch-message">
+                <span class="eyebrow">A heartfelt prayer</span>
+                <p>May Allah fill Haseen &amp; Nilofar’s home with rahmah, peace, and joy.</p>
+              </div>
+              <canvas class="scratch-canvas" id="scratchCanvas" width="640" height="290" aria-label="Scratch away the gold foil to reveal a blessing"></canvas>
+            </div>
+            <div class="scratch-actions">
+              <span id="scratchStatus" aria-live="polite">Gold foil intact · Rub to uncover</span>
+              <button type="button" class="text-button" id="resetScratch">Reseal foil</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="dua-heading">
+          <div class="dua-card card">
+            <p class="eyebrow">Send a prayer skyward</p>
+            <h2 class="section-heading" id="dua-heading" style="margin-top:5px;color:var(--wine);font-size:23px;font-weight:500">Release a dua lantern</h2>
+            <p class="reveal-instruction">Write a short blessing and watch it float into the night.</p>
+            <div class="color-row" id="lanternColors" aria-label="Choose lantern colour">
+              <button type="button" class="color-choice" data-color="gold" aria-pressed="true">Gold</button>
+              <button type="button" class="color-choice" data-color="burgundy" aria-pressed="false">Burgundy</button>
+              <button type="button" class="color-choice" data-color="rose" aria-pressed="false">Blush rose</button>
+            </div>
+            <div class="preset-row" id="duaPresets" aria-label="Choose a dua">
+              <button type="button" class="preset">Barakah &amp; peace</button>
+              <button type="button" class="preset">Lifelong love</button>
+              <button type="button" class="preset">Joyous journey</button>
+            </div>
+            <div class="dua-entry">
+              <input class="text-input" id="duaInput" type="text" maxlength="60" placeholder="Write a short dua..." aria-label="Your short dua">
+              <button type="button" class="button" id="releaseLantern">Launch</button>
+            </div>
+          </div>
+          <div class="night-sky-card" aria-labelledby="sky-heading">
+            <p class="eyebrow" style="color:var(--gold-light)">27 Shawwal 1448 AH · 05 April 2027</p>
+            <h3 id="sky-heading">Nikah night sky</h3>
+            <p>Tap the golden stars to light the H &amp; N constellation.</p>
+            <svg class="sky-svg" id="constellation" viewBox="0 0 320 112" role="group" aria-label="Interactive H and N star constellation">
+              <path d="M37 20a22 22 0 1 0 18 37A18 18 0 1 1 37 20Z" fill="#fbe9c4"/>
+              <g fill="none" stroke="#ecd39e" stroke-width="1.5" stroke-dasharray="3 2" opacity=".16">
+                <line id="starLine0" x1="83" y1="31" x2="83" y2="79"/>
+                <line id="starLine1" x1="83" y1="55" x2="117" y2="55"/>
+                <line id="starLine2" x1="117" y1="31" x2="117" y2="79"/>
+                <line id="starLine3" x1="167" y1="79" x2="167" y2="31"/>
+                <line id="starLine4" x1="167" y1="31" x2="203" y2="79"/>
+                <line id="starLine5" x1="203" y1="79" x2="203" y2="31"/>
+              </g>
+              <g fill="#bd9853">
+                <circle class="sky-star" data-star="0" cx="83" cy="31" r="5" tabindex="0" role="button" aria-label="Light star 1"/>
+                <circle class="sky-star" data-star="1" cx="83" cy="79" r="5" tabindex="0" role="button" aria-label="Light star 2"/>
+                <circle class="sky-star" data-star="2" cx="117" cy="31" r="5" tabindex="0" role="button" aria-label="Light star 3"/>
+                <circle class="sky-star" data-star="3" cx="117" cy="79" r="5" tabindex="0" role="button" aria-label="Light star 4"/>
+                <circle class="sky-star" data-star="4" cx="167" cy="79" r="5" tabindex="0" role="button" aria-label="Light star 5"/>
+                <circle class="sky-star" data-star="5" cx="167" cy="31" r="5" tabindex="0" role="button" aria-label="Light star 6"/>
+                <circle class="sky-star" data-star="6" cx="203" cy="79" r="5" tabindex="0" role="button" aria-label="Light star 7"/>
+                <circle class="sky-star" data-star="7" cx="203" cy="31" r="5" tabindex="0" role="button" aria-label="Light star 8"/>
+              </g>
+              <text id="constellationLabel" x="262" y="61" fill="#fbe9c4" text-anchor="middle" font-family="Georgia,serif" font-size="21" opacity=".3">H&amp;N</text>
+            </svg>
+            <div class="sky-status">
+              <span id="starProgress">0 / 8 stars lit</span>
+              <button type="button" class="text-button" id="lightStars" style="color:var(--gold-light)">Light all stars</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="keepsake-heading">
+          <div class="keepsake-card card" id="keepsakeCard">
+            <div class="keepsake-heading">
+              <div><p class="eyebrow" style="color:var(--gold-light)">A royal keepsake pass</p><h3 id="keepsake-heading">Haseen &amp; Nilofar</h3></div>
+              <span class="keepsake-seal" aria-hidden="true">H&amp;N</span>
+            </div>
+            <div class="ticket-lines">
+              <div class="ticket-line"><span>Barat &amp; Nikah</span><strong>05 Apr 2027 · Malad</strong></div>
+              <div class="ticket-line"><span>Walima Reception</span><strong>07 Apr 2027 · Jugsalai</strong></div>
+              <div class="ticket-line"><span>Blessing</span><strong>A treasured invitation</strong></div>
+            </div>
+            <div class="ticket-perforation">
+              <span id="ticketStatus" aria-live="polite">Tap to detach your keepsake pass</span>
+              <button type="button" class="button" id="detachTicket">Detach pass</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="personal-heading">
+          <div class="personal-card card">
+            <p class="eyebrow">A special welcome</p>
+            <h2 class="section-heading" id="personal-heading" style="margin-top:5px;color:var(--wine);font-size:23px;font-weight:500">Personalize an invitation</h2>
+            <p>Add a guest’s name to create a personal welcome. No guest list is stored; the name is part of the link you choose to share.</p>
+            <div class="personal-entry">
+              <input class="text-input" id="guestNameInput" type="text" maxlength="50" placeholder="Guest or family name" aria-label="Guest or family name">
+              <button type="button" class="button" id="makeGuestLink">Create invite link</button>
+            </div>
+            <button type="button" class="button light" id="copyGuestLink" style="margin-top:10px">Copy personalized invite link</button>
+          </div>
+        </section>
+
         <footer class="footer">
           <div class="footer-seal" aria-hidden="true">H&amp;N</div>
           <p class="closing">“And We created you in pairs.” (Qur’an 78:8)</p>
@@ -873,6 +1087,217 @@
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
       }
+      function launchConfetti() {
+        const colors = ["#bd9853", "#ecd39e", "#721c2d", "#e7aab4", "#fff1c8"];
+        for (let index = 0; index < 28; index += 1) {
+          const piece = document.createElement("i");
+          piece.className = "confetti-piece";
+          piece.style.left = `${48 + Math.random() * 5}%`;
+          piece.style.top = "48%";
+          piece.style.background = colors[index % colors.length];
+          piece.style.setProperty("--x", `${Math.round((Math.random() - .5) * 230)}px`);
+          piece.style.setProperty("--y", `${Math.round((Math.random() - .65) * 260)}px`);
+          app.appendChild(piece);
+          window.setTimeout(() => piece.remove(), 1700);
+        }
+      }
+
+      const scratchCanvas = document.getElementById("scratchCanvas");
+      const scratchContext = scratchCanvas.getContext("2d", { willReadFrequently: true });
+      const scratchStatus = document.getElementById("scratchStatus");
+      function paintScratchFoil() {
+        const gradient = scratchContext.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+        gradient.addColorStop(0, "#bd9853");
+        gradient.addColorStop(.35, "#f3d89c");
+        gradient.addColorStop(.68, "#d4af6a");
+        gradient.addColorStop(1, "#99723a");
+        scratchContext.globalCompositeOperation = "source-over";
+        scratchContext.fillStyle = gradient;
+        scratchContext.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+        scratchContext.strokeStyle = "#5b172455";
+        scratchContext.lineWidth = 3;
+        scratchContext.strokeRect(12, 12, scratchCanvas.width - 24, scratchCanvas.height - 24);
+        scratchContext.fillStyle = "#50121f";
+        scratchContext.textAlign = "center";
+        scratchContext.font = "bold 22px Georgia, serif";
+        scratchContext.fillText("✦  SCRATCH THE GOLD FOIL  ✦", scratchCanvas.width / 2, scratchCanvas.height / 2 - 5);
+        scratchContext.font = "italic 19px Georgia, serif";
+        scratchContext.fillText("Uncover a blessing for the couple", scratchCanvas.width / 2, scratchCanvas.height / 2 + 28);
+        scratchStatus.textContent = "Gold foil intact · Rub to uncover";
+        scratchStatus.dataset.revealed = "false";
+      }
+      function scratchAt(event) {
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = (event.clientX - rect.left) * scratchCanvas.width / rect.width;
+        const y = (event.clientY - rect.top) * scratchCanvas.height / rect.height;
+        scratchContext.globalCompositeOperation = "destination-out";
+        scratchContext.beginPath();
+        scratchContext.arc(x, y, scratchCanvas.width / rect.width * 17, 0, Math.PI * 2);
+        scratchContext.fill();
+      }
+      function checkScratchReveal() {
+        if (scratchStatus.dataset.revealed === "true") return;
+        const pixels = scratchContext.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let clear = 0;
+        let samples = 0;
+        for (let index = 3; index < pixels.length; index += 48) {
+          samples += 1;
+          if (pixels[index] < 128) clear += 1;
+        }
+        if (clear / samples > .38) {
+          scratchStatus.dataset.revealed = "true";
+          scratchStatus.textContent = "Blessing revealed · May Allah bless their home!";
+          launchConfetti();
+        }
+      }
+      let scratching = false;
+      scratchCanvas.addEventListener("pointerdown", event => {
+        scratching = true;
+        scratchCanvas.setPointerCapture(event.pointerId);
+        scratchAt(event);
+      });
+      scratchCanvas.addEventListener("pointermove", event => {
+        if (scratching) scratchAt(event);
+      });
+      scratchCanvas.addEventListener("pointerup", () => {
+        scratching = false;
+        checkScratchReveal();
+      });
+      scratchCanvas.addEventListener("pointercancel", () => { scratching = false; });
+      document.getElementById("resetScratch").addEventListener("click", paintScratchFoil);
+      paintScratchFoil();
+
+      const lanternStyles = {
+        gold: { color: "#f4e3b8", edge: "#bd9853", ink: "#50121f" },
+        burgundy: { color: "#721c2d", edge: "#ecd39e", ink: "#fff8ed" },
+        rose: { color: "#f1d0d5", edge: "#c87887", ink: "#50121f" }
+      };
+      let lanternColor = "gold";
+      document.querySelectorAll(".color-choice").forEach(button => {
+        button.addEventListener("click", () => {
+          lanternColor = button.dataset.color;
+          document.querySelectorAll(".color-choice").forEach(choice => {
+            choice.setAttribute("aria-pressed", String(choice === button));
+          });
+        });
+      });
+      document.querySelectorAll(".preset").forEach(button => {
+        button.addEventListener("click", () => {
+          document.getElementById("duaInput").value = button.textContent.trim();
+        });
+      });
+      const lanternInput = document.getElementById("duaInput");
+      document.getElementById("releaseLantern").addEventListener("click", () => {
+        const message = lanternInput.value.trim().slice(0, 60) || "Barakah & lifelong joy";
+        const style = lanternStyles[lanternColor];
+        const lantern = document.createElement("div");
+        lantern.className = "floating-lantern";
+        lantern.style.left = `${12 + Math.random() * 68}%`;
+        lantern.style.setProperty("--lantern-color", style.color);
+        lantern.style.setProperty("--lantern-edge", style.edge);
+        lantern.style.setProperty("--lantern-ink", style.ink);
+        const caption = document.createElement("span");
+        caption.className = "floating-message";
+        caption.textContent = message;
+        const body = document.createElement("span");
+        body.className = "floating-body";
+        lantern.append(caption, body);
+        app.appendChild(lantern);
+        window.setTimeout(() => lantern.remove(), 5700);
+        lanternInput.value = "";
+        showToast("Your dua lantern has risen!");
+      });
+
+      const litStars = new Set();
+      const starConnections = [
+        { line: "starLine0", stars: [0, 1] }, { line: "starLine1", stars: [0, 2] },
+        { line: "starLine2", stars: [2, 3] }, { line: "starLine3", stars: [4, 5] },
+        { line: "starLine4", stars: [5, 6] }, { line: "starLine5", stars: [6, 7] }
+      ];
+      function updateStars() {
+        starConnections.forEach(({ line, stars }) => {
+          document.getElementById(line).setAttribute("opacity", String(stars.every(star => litStars.has(star)) ? 1 : .16));
+        });
+        document.getElementById("starProgress").textContent = `${litStars.size} / 8 stars lit`;
+        document.getElementById("constellationLabel").setAttribute("opacity", litStars.size >= 4 ? "1" : ".3");
+      }
+      function lightStar(star) {
+        const index = Number(star.dataset.star);
+        litStars.add(index);
+        star.setAttribute("r", "7");
+        star.setAttribute("fill", "#fff1c8");
+        star.setAttribute("aria-label", `Star ${index + 1} illuminated`);
+        updateStars();
+        if (litStars.size === 8) showToast("The H & N constellation is illuminated!");
+      }
+      document.querySelectorAll(".sky-star").forEach(star => {
+        star.addEventListener("click", () => lightStar(star));
+        star.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            lightStar(star);
+          }
+        });
+      });
+      document.getElementById("lightStars").addEventListener("click", () => {
+        document.querySelectorAll(".sky-star").forEach(lightStar);
+      });
+
+      let ticketDetached = false;
+      document.getElementById("detachTicket").addEventListener("click", event => {
+        if (ticketDetached) return;
+        ticketDetached = true;
+        document.getElementById("keepsakeCard").classList.add("is-detached");
+        document.getElementById("ticketStatus").textContent = "Keepsake pass detached · Saved for your visit!";
+        event.currentTarget.textContent = "Pass detached";
+        event.currentTarget.disabled = true;
+        launchConfetti();
+      });
+
+      const guestGreeting = document.getElementById("personalGreeting");
+      const guestNameInput = document.getElementById("guestNameInput");
+      let guestName = (new URLSearchParams(window.location.search).get("to") || "").trim().slice(0, 50);
+      function displayGuestName(name) {
+        guestName = name.trim().slice(0, 50);
+        if (guestName) {
+          guestGreeting.textContent = `Warmest welcome, ${guestName}`;
+          guestGreeting.classList.add("is-visible");
+          guestNameInput.value = guestName;
+        } else {
+          guestGreeting.textContent = "";
+          guestGreeting.classList.remove("is-visible");
+        }
+      }
+      displayGuestName(guestName);
+      document.getElementById("makeGuestLink").addEventListener("click", () => {
+        const name = guestNameInput.value.trim().slice(0, 50);
+        if (!name) {
+          showToast("Enter a guest or family name first");
+          guestNameInput.focus();
+          return;
+        }
+        displayGuestName(name);
+        const url = new URL(window.location.href);
+        url.searchParams.set("to", name);
+        window.history.replaceState({}, "", url);
+        showToast(`Personal welcome ready for ${name}`);
+      });
+      document.getElementById("copyGuestLink").addEventListener("click", async () => {
+        if (!guestName) {
+          showToast("Create a personalized invite link first");
+          guestNameInput.focus();
+          return;
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.set("to", guestName);
+        try {
+          await navigator.clipboard.writeText(url.toString());
+          showToast("Personalized invitation link copied!");
+        } catch {
+          showToast(url.toString());
+        }
+      });
+
       document.getElementById("copyAddress").addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(venues[venueIndex].address);
