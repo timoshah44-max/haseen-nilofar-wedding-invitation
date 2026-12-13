@@ -294,6 +294,35 @@
     }
     .hero .arabic { color: var(--wine); }
     .hero-lead { max-width: 350px; margin: 15px auto 22px; color: var(--muted); font-size: 14px; font-style: italic; line-height: 1.75; }
+    .opening-scratch {
+      position: relative;
+      max-width: 350px;
+      height: 68px;
+      margin: -10px auto 18px;
+      overflow: hidden;
+      border: 1px solid #bd985366;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fffaf1, #f3dde1);
+      box-shadow: 0 8px 20px #721c2d10;
+    }
+    .opening-scratch-message {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      padding: 8px 12px;
+      color: var(--wine);
+      font: italic 13px/1.45 Georgia, serif;
+      text-align: center;
+    }
+    .opening-scratch-message strong { color: #96713a; font: 700 8px Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .opening-scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
     .couple-art { display: block; width: min(230px, 75%); height: auto; margin: 0 auto 15px; }
     .role {
       display: inline-block;
@@ -753,6 +782,12 @@
           <p class="eyebrow">In the name of Allah, the Most Gracious</p>
           <p class="personal-greeting" id="personalGreeting" aria-live="polite"></p>
           <p class="hero-lead">With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you to celebrate the Nikah of</p>
+          <div class="opening-scratch" id="openingScratch">
+            <div class="opening-scratch-message">
+              <div><strong>Your invitation is ready</strong><br>Scratch to reveal our wedding celebration</div>
+            </div>
+            <canvas class="opening-scratch-canvas" id="openingScratchCanvas" width="700" height="136" aria-label="Scratch the gold card to reveal the invitation welcome"></canvas>
+          </div>
 
           <svg class="couple-art" viewBox="0 0 280 205" role="img" aria-label="An elegant bride and groom beneath a golden wedding arch" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1141,11 +1176,15 @@
         toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
       }
       const discoToggle = document.getElementById("discoToggle");
-      discoToggle.addEventListener("click", () => {
-        const isOn = app.classList.toggle("disco-mode");
+      function setDiscoLights(isOn) {
+        app.classList.toggle("disco-mode", isOn);
         discoToggle.setAttribute("aria-pressed", String(isOn));
         discoToggle.setAttribute("aria-label", isOn ? "Turn off black and gold celebration lights" : "Turn on black and gold celebration lights");
         document.getElementById("discoLabel").textContent = isOn ? "Lights on" : "Celebration lights";
+      }
+      discoToggle.addEventListener("click", () => {
+        const isOn = !app.classList.contains("disco-mode");
+        setDiscoLights(isOn);
         showToast(isOn ? "Black and gold lights on" : "Classic blush theme restored");
       });
 
@@ -1228,6 +1267,61 @@
       scratchCanvas.addEventListener("pointercancel", () => { scratching = false; });
       document.getElementById("resetScratch").addEventListener("click", paintScratchFoil);
       paintScratchFoil();
+
+      const openingScratchCanvas = document.getElementById("openingScratchCanvas");
+      const openingScratchContext = openingScratchCanvas.getContext("2d", { willReadFrequently: true });
+      function paintOpeningScratch() {
+        const gradient = openingScratchContext.createLinearGradient(0, 0, openingScratchCanvas.width, openingScratchCanvas.height);
+        gradient.addColorStop(0, "#bd9853");
+        gradient.addColorStop(.38, "#f3d89c");
+        gradient.addColorStop(.72, "#d4af6a");
+        gradient.addColorStop(1, "#99723a");
+        openingScratchContext.globalCompositeOperation = "source-over";
+        openingScratchContext.fillStyle = gradient;
+        openingScratchContext.fillRect(0, 0, openingScratchCanvas.width, openingScratchCanvas.height);
+        openingScratchContext.strokeStyle = "#50121f55";
+        openingScratchContext.lineWidth = 4;
+        openingScratchContext.strokeRect(10, 10, openingScratchCanvas.width - 20, openingScratchCanvas.height - 20);
+        openingScratchContext.fillStyle = "#50121f";
+        openingScratchContext.textAlign = "center";
+        openingScratchContext.font = "bold 21px Georgia, serif";
+        openingScratchContext.fillText("✦ SCRATCH TO WELCOME HASEEN & NILOFAR ✦", openingScratchCanvas.width / 2, openingScratchCanvas.height / 2 + 7);
+      }
+      let openingScratchRevealed = false;
+      function scratchOpeningCard(event) {
+        const rect = openingScratchCanvas.getBoundingClientRect();
+        const x = (event.clientX - rect.left) * openingScratchCanvas.width / rect.width;
+        const y = (event.clientY - rect.top) * openingScratchCanvas.height / rect.height;
+        openingScratchContext.globalCompositeOperation = "destination-out";
+        openingScratchContext.beginPath();
+        openingScratchContext.arc(x, y, 30, 0, Math.PI * 2);
+        openingScratchContext.fill();
+        if (openingScratchRevealed) return;
+        const pixels = openingScratchContext.getImageData(0, 0, openingScratchCanvas.width, openingScratchCanvas.height).data;
+        let clear = 0;
+        let samples = 0;
+        for (let index = 3; index < pixels.length; index += 48) {
+          samples += 1;
+          if (pixels[index] < 128) clear += 1;
+        }
+        if (clear / samples > .38) {
+          openingScratchRevealed = true;
+          launchConfetti();
+          showToast("The wedding invitation is revealed!");
+        }
+      }
+      let openingScratchActive = false;
+      openingScratchCanvas.addEventListener("pointerdown", event => {
+        openingScratchActive = true;
+        openingScratchCanvas.setPointerCapture(event.pointerId);
+        scratchOpeningCard(event);
+      });
+      openingScratchCanvas.addEventListener("pointermove", event => {
+        if (openingScratchActive) scratchOpeningCard(event);
+      });
+      openingScratchCanvas.addEventListener("pointerup", () => { openingScratchActive = false; });
+      openingScratchCanvas.addEventListener("pointercancel", () => { openingScratchActive = false; });
+      paintOpeningScratch();
 
       const litStars = new Set();
       const starConnections = [
@@ -1382,10 +1476,13 @@
           if (attempt !== playbackAttempt) return;
           soundOn = true;
           updateSoundButton();
+          setDiscoLights(true);
+          launchConfetti();
         }).catch(() => {
           if (attempt !== playbackAttempt) return;
           soundOn = false;
           updateSoundButton();
+          setDiscoLights(false);
           showToast("Tap Play Naat to start the audio");
         });
       }
@@ -1396,6 +1493,7 @@
         weddingNaat.pause();
         weddingNaat.currentTime = 0;
         updateSoundButton();
+        setDiscoLights(false);
       }
 
       volumeControl.addEventListener("input", () => {
