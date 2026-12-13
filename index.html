@@ -260,6 +260,83 @@
     .cover.is-open .cover-help { opacity: 0; transform: translate(-50%, 18px); pointer-events: none; }
     .cover.is-helped .cover-mouse { animation: mouseCelebrate .8s ease-out forwards; }
     .cover.is-helped .cover-tassel-fringe { animation: tasselSway .3s ease-in-out 2 alternate; }
+    .spiritual-reveal {
+      position: absolute;
+      z-index: 12;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      color: #fff8e9;
+      text-align: center;
+      background: #210d11;
+      transition: opacity .65s ease, visibility .65s ease, background 1s ease;
+    }
+    .cover.is-opening-story .spiritual-reveal { opacity: 1; visibility: visible; }
+    .spiritual-reveal::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .94;
+      background:
+        radial-gradient(ellipse at 18% 83%, #fff08c 0 2%, #ff8b31 8%, #d93b1f88 23%, transparent 52%),
+        radial-gradient(ellipse at 49% 91%, #fff3a1 0 2%, #ff9a37 12%, #dd3b2188 29%, transparent 59%),
+        radial-gradient(ellipse at 84% 85%, #ffe98b 0 2%, #ff762e 11%, #cb2d1f99 30%, transparent 58%),
+        linear-gradient(0deg, #a3221e 0%, #57161d 44%, #241016 100%);
+      background-size: 130% 120%, 120% 140%, 130% 125%, 100% 100%;
+      background-position: 0% 100%, 50% 110%, 100% 100%, center;
+      animation: fireSpread 1.4s ease-out both, flameFlicker .7s ease-in-out 1.4s infinite alternate;
+      transition: opacity 1s ease;
+    }
+    .spiritual-reveal::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      opacity: .3;
+      background: repeating-linear-gradient(105deg, transparent 0 23px, #ffd36d33 24px 28px, transparent 30px 51px);
+      mix-blend-mode: screen;
+      animation: emberDrift 4s linear infinite;
+      transition: opacity .7s ease;
+    }
+    .spiritual-message {
+      position: relative;
+      z-index: 1;
+      width: min(390px, 100%);
+      padding: 28px 20px;
+      opacity: 0;
+      transform: translateY(12px);
+      text-shadow: 0 2px 18px #241016;
+      animation: none;
+    }
+    .spiritual-message .arabic { color: #fff0c4; font-size: clamp(24px, 7vw, 34px); }
+    .spiritual-message h2 { margin: 10px 0; color: #fff0c4; font: 500 clamp(23px, 6vw, 31px)/1.2 Georgia, serif; }
+    .spiritual-message p { margin: 8px 0 0; color: #fff7e9; font: 14px/1.65 Georgia, serif; }
+    .spiritual-message .spiritual-caption { color: #f3d9ae; font: 10px/1.5 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .cover.is-opening-story .cover-content,
+    .cover.is-opening-story .cover-help { opacity: 0; visibility: hidden; }
+    .cover.is-opening-story.is-light .spiritual-reveal {
+      background: radial-gradient(circle at center, #fff8dc 0%, #e8c984 37%, #9a7046 100%);
+    }
+    .cover.is-opening-story.is-light .spiritual-reveal::before { opacity: 0; }
+    .cover.is-opening-story.is-light .spiritual-reveal::after { opacity: 0; }
+    .cover.is-opening-story.is-light .spiritual-message { text-shadow: 0 1px 14px #80623f88; }
+    .cover.is-opening-story.is-light .spiritual-message { animation: messageArrive .7s ease forwards; }
+    .cover.is-opening-story.is-light .spiritual-message h2,
+    .cover.is-opening-story.is-light .spiritual-message .arabic,
+    .cover.is-opening-story.is-light .spiritual-message p { color: #50121f; }
+    @keyframes fireSpread {
+      from { opacity: .35; background-size: 20% 15%, 18% 12%, 22% 14%, 100% 100%; }
+      to { opacity: .94; background-size: 130% 120%, 120% 140%, 130% 125%, 100% 100%; }
+    }
+    @keyframes flameFlicker {
+      from { filter: brightness(.9) saturate(1.05); background-position: 0% 100%, 50% 110%, 100% 100%, center; }
+      to { filter: brightness(1.2) saturate(1.3); background-position: 7% 85%, 44% 95%, 93% 87%, center; }
+    }
+    @keyframes emberDrift { to { transform: translateY(-30px) translateX(12px); } }
+    @keyframes messageArrive { to { opacity: 1; transform: translateY(0); } }
     .lantern {
       position: absolute;
       z-index: 4;
@@ -805,6 +882,14 @@
           <p class="cover-hint"><span aria-hidden="true">⌄</span>Tap the seal, or help the mouse pull the tassel</p>
           <p class="cover-hint" style="margin-top:11px;font:italic 13px Georgia,serif;letter-spacing:0;text-transform:none;color:#f2dfbd">Two families, one blessed journey</p>
         </div>
+        <div class="spiritual-reveal" id="spiritualReveal" aria-live="polite" aria-atomic="true">
+          <div class="spiritual-message">
+            <p class="spiritual-caption">A moment of reflection</p>
+            <p lang="ar" dir="rtl" class="arabic">اللَّهُ خَيْرٌ حَافِظًا</p>
+            <h2>Allah is the Best Protector</h2>
+            <p>In moments of fear, turn to Allah for comfort, protection, and guidance.</p>
+          </div>
+        </div>
         <div class="cover-help" id="coverHelp">
           <p class="cover-help-title">A little mouse needs your help!</p>
           <div class="cover-help-row">
@@ -1111,19 +1196,30 @@
       const coverHelpCaption = document.getElementById("coverHelpCaption");
       let coverOpened = false;
       let coverPullStart = null;
+      let revealTimers = [];
       function openCover(helpedMouse = false) {
         if (coverOpened) return;
         coverOpened = true;
         if (helpedMouse) cover.classList.add("is-helped");
         startNaat();
-        cover.classList.add("is-open");
-        window.setTimeout(() => { cover.hidden = true; }, 2200);
+        cover.classList.add("is-opening-story");
+        revealTimers.push(window.setTimeout(() => {
+          cover.classList.add("is-light");
+        }, 5000));
+        revealTimers.push(window.setTimeout(() => {
+          cover.classList.remove("is-opening-story", "is-light");
+          cover.classList.add("is-open");
+          revealTimers.push(window.setTimeout(() => { cover.hidden = true; }, 2200));
+        }, 7200));
       }
       function replayCover() {
         stopNaat();
+        revealTimers.forEach(timer => window.clearTimeout(timer));
+        revealTimers = [];
         cover.hidden = false;
         coverOpened = false;
         cover.classList.remove("is-open");
+        cover.classList.remove("is-opening-story", "is-light");
         cover.classList.remove("is-helped");
         coverTasselCord.style.height = "38px";
         coverHelpCaption.textContent = "He can’t open the wedding doors alone—pull down the glowing gold tassel!";
