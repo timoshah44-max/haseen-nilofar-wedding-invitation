@@ -1201,7 +1201,7 @@
         if (coverOpened) return;
         coverOpened = true;
         if (helpedMouse) cover.classList.add("is-helped");
-        startNaat();
+        if (!soundOn) startNaat();
         cover.classList.add("is-opening-story");
         revealTimers.push(window.setTimeout(() => {
           cover.classList.add("is-light");
@@ -1628,7 +1628,7 @@
         soundButton.setAttribute("aria-pressed", String(soundOn));
       }
 
-      function startNaat() {
+      function startNaat(celebrate = true) {
         const attempt = ++playbackAttempt;
         weddingNaat.volume = Number(volumeControl.value) / 100;
         const playback = weddingNaat.play();
@@ -1637,13 +1637,13 @@
           soundOn = true;
           updateSoundButton();
           setDiscoLights(true);
-          launchConfetti();
+          if (celebrate) launchConfetti();
         }).catch(() => {
           if (attempt !== playbackAttempt) return;
           soundOn = false;
           updateSoundButton();
           setDiscoLights(false);
-          showToast("Tap Play Naat to start the audio");
+          showToast("Autoplay was blocked. Tap the invitation or Naat button to start audio.");
         });
       }
 
@@ -1664,6 +1664,7 @@
         if (soundOn) stopNaat();
         else startNaat();
       });
+      startNaat(false);
     })();
   </script>
 </body>
