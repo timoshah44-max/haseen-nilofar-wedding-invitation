@@ -476,22 +476,7 @@
     .scratch-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font: 10px Arial, sans-serif; }
     .text-button { padding: 5px; border: 0; color: var(--wine); background: transparent; font: 700 10px Arial, sans-serif; text-decoration: underline; cursor: pointer; }
     .dua-card, .personal-card { padding: 21px 17px; text-align: center; }
-    .preset-row, .color-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 12px; }
-    .preset, .color-choice {
-      min-height: 31px;
-      padding: 7px 10px;
-      border: 1px solid #bd985366;
-      border-radius: 99px;
-      color: var(--wine);
-      background: #faeff0;
-      font: 700 9px Arial, sans-serif;
-      cursor: pointer;
-    }
-    .color-choice[aria-pressed="true"] { box-shadow: 0 0 0 2px #bd985377; }
-    .color-choice[data-color="gold"] { background: #f4e3b8; }
-    .color-choice[data-color="burgundy"] { color: white; background: var(--wine); }
-    .color-choice[data-color="rose"] { background: #f1d0d5; }
-    .dua-entry, .personal-entry { display: flex; gap: 7px; margin-top: 12px; }
+    .personal-entry { display: flex; gap: 7px; margin-top: 12px; }
     .text-input {
       flex: 1;
       min-width: 0;
@@ -537,30 +522,9 @@
     .personal-greeting.is-visible { display: block; }
     .personal-card p { margin: 5px 0 12px; color: var(--muted); font: 11px/1.6 Arial, sans-serif; }
     .personal-card .button { flex: 0 0 auto; }
-    .lantern-field { position: absolute; z-index: 12; inset: 0; overflow: hidden; pointer-events: none; }
-    .floating-lantern {
-      position: absolute;
-      bottom: -70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 160px;
-      animation: lanternRise 5.5s cubic-bezier(.22, 1, .36, 1) forwards;
-    }
-    .floating-message {
-      max-width: 155px;
-      overflow: hidden;
-      padding: 5px 9px;
-      border: 1px solid var(--lantern-edge, var(--gold));
-      border-radius: 99px;
-      color: var(--lantern-ink, var(--wine));
-      background: var(--lantern-color, #f4e3b8);
-      font: 700 9px/1.3 Arial, sans-serif;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .floating-body { width: 25px; height: 34px; margin-top: 4px; border: 1px solid var(--lantern-edge, var(--gold)); border-radius: 8px 8px 4px 4px; background: var(--lantern-color, #f4e3b8); box-shadow: 0 0 18px var(--lantern-color, #f4e3b8); }
-    @keyframes lanternRise { 0% { transform: translateY(0) scale(.8); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-700px) translateX(10px); opacity: 0; } }
+    .dua-copy { margin: 0; color: var(--wine); font-size: 15px; font-style: italic; line-height: 1.7; }
+    .dua-note { margin: 9px 0 0; color: var(--muted); font: 10px/1.6 Arial, sans-serif; }
+    .personal-card { padding: 21px 17px; text-align: center; }
     .venue-panel { padding: 19px; }
     .venue-tabs { display: flex; gap: 5px; padding: 4px; border: 1px solid #bd985344; border-radius: 99px; background: var(--rose); }
     .venue-tabs button { flex: 1; min-height: 36px; border: 0; border-radius: 99px; color: var(--wine); background: transparent; font: 700 10px Arial, sans-serif; cursor: pointer; }
@@ -605,6 +569,100 @@
       transition: transform .25s ease;
     }
     .toast.show { transform: translate(-50%, 0); }
+    .disco-toggle {
+      position: absolute;
+      z-index: 9;
+      top: 56px;
+      left: 50%;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 7px 13px;
+      transform: translateX(-50%);
+      border: 1px solid #bd9853aa;
+      border-radius: 99px;
+      color: #fff4d8;
+      background: #50121fe8;
+      box-shadow: 0 4px 14px #32131a22;
+      font: 700 10px Arial, sans-serif;
+      cursor: pointer;
+    }
+    .disco-toggle[aria-pressed="true"] { border-color: #ffe39b; color: #ffe39b; background: #21180feF; }
+    .disco-stage { position: absolute; z-index: 3; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+    .invitation.disco-mode .disco-stage { opacity: 1; }
+    .disco-beam {
+      position: absolute;
+      top: -18%;
+      width: 160%;
+      height: 135%;
+      transform-origin: 50% 0;
+      mix-blend-mode: screen;
+      opacity: .38;
+      background: conic-gradient(from 165deg at 50% 0, transparent 0deg, #ffd77342 15deg, #fff4c844 22deg, transparent 39deg);
+    }
+    .disco-beam.one { left: -35%; animation: discoSweepA 10s ease-in-out infinite alternate; }
+    .disco-beam.two { left: -25%; opacity: .26; animation: discoSweepB 12s ease-in-out infinite alternate; }
+    @keyframes discoSweepA { to { transform: rotate(20deg); } }
+    @keyframes discoSweepB { to { transform: rotate(-20deg); } }
+    .disco-ball {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 2px;
+      height: 67px;
+      transform: translateX(-50%);
+      background: linear-gradient(#bd9853, #ffe39b);
+    }
+    .disco-ball::after {
+      content: "";
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      width: 39px;
+      height: 39px;
+      transform: translateX(-50%);
+      border: 1px solid #ffe39b;
+      border-radius: 50%;
+      background: repeating-linear-gradient(0deg,#ecd39e88 0 4px,#171113 4px 8px), repeating-linear-gradient(90deg,#fff1c877 0 5px,#21180f 5px 10px);
+      background-blend-mode: screen;
+      box-shadow: 0 0 18px #ffd773aa, inset -5px -5px 9px #000b;
+      animation: discoTurn 7s linear infinite;
+    }
+    @keyframes discoTurn { to { rotate: 360deg; } }
+    .disco-orb { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle,#fff4c9e6,#d6a64c55 48%,transparent 75%); animation: orbGlow 3.4s ease-in-out infinite; }
+    .disco-orb:nth-of-type(1) { top: 18%; left: 17%; }
+    .disco-orb:nth-of-type(2) { top: 28%; right: 14%; animation-delay: .8s; }
+    .disco-orb:nth-of-type(3) { top: 51%; left: 10%; animation-delay: 1.4s; }
+    .disco-orb:nth-of-type(4) { top: 64%; right: 12%; animation-delay: .4s; }
+    .disco-orb:nth-of-type(5) { top: 79%; left: 23%; animation-delay: 1.8s; }
+    .disco-orb:nth-of-type(6) { top: 87%; right: 22%; animation-delay: 1s; }
+    @keyframes orbGlow { 50% { opacity: .5; transform: scale(1.25); } }
+    .invitation.disco-mode { background: radial-gradient(ellipse at 50% 0,#302316,#100c0d 67%); box-shadow: 0 24px 70px #bd985355; }
+    .invitation.disco-mode .hero,
+    .invitation.disco-mode .card {
+      border-color: #bd9853aa;
+      color: #f8eaca;
+      background: linear-gradient(150deg,#241b16f2,#120e10f5);
+      box-shadow: 0 14px 34px #0008, 0 0 18px #d5a64920;
+    }
+    .invitation.disco-mode .hero::before { border-color: #ecd39e77; }
+    .invitation.disco-mode .name,
+    .invitation.disco-mode .section-heading h2,
+    .invitation.disco-mode .personal-card h2,
+    .invitation.disco-mode .dua-copy,
+    .invitation.disco-mode .family-line,
+    .invitation.disco-mode .ticket-lines strong { color: #ffe49e; }
+    .invitation.disco-mode .family-detail,
+    .invitation.disco-mode .personal-card p,
+    .invitation.disco-mode .scratch-actions { color: #e7d2a8; }
+    .invitation.disco-mode .event-card,
+    .invitation.disco-mode .date-reveal-inner,
+    .invitation.disco-mode .scratch-surface,
+    .invitation.disco-mode .ticket-perforation { background: #211914; }
+    .invitation.disco-mode .button { border-color: #ecd39e; color: #21180f; background: #e3c474; }
+    .invitation.disco-mode .button.light { color: #ffe49e; background: #241b16; }
+    .invitation.disco-mode .personal-greeting { color: #ffe49e; background: #271d12; }
     .petals { position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
     .petal {
       position: absolute;
@@ -662,6 +720,14 @@
           <button type="button" class="pill sound-pill" id="soundButton" aria-label="Mute or play the wedding naat" aria-pressed="false"><span id="soundIcon">♪</span><span id="soundText">Naat on open</span></button>
           <label class="volume-pill" for="volumeControl"><span>VOL</span><input id="volumeControl" type="range" min="0" max="100" value="90" aria-label="Naat volume"></label>
         </div>
+      </div>
+      <button type="button" class="disco-toggle" id="discoToggle" aria-label="Turn on black and gold celebration lights" aria-pressed="false">✦ <span id="discoLabel">Celebration lights</span></button>
+      <div class="disco-stage" aria-hidden="true">
+        <div class="disco-beam one"></div>
+        <div class="disco-beam two"></div>
+        <div class="disco-ball"></div>
+        <span class="disco-orb"></span><span class="disco-orb"></span><span class="disco-orb"></span>
+        <span class="disco-orb"></span><span class="disco-orb"></span><span class="disco-orb"></span>
       </div>
       <section class="cover" id="cover" aria-label="Open the wedding invitation">
         <div class="cover-doors" aria-hidden="true"><div class="door door-left"></div><div class="door door-right"></div></div>
@@ -860,23 +926,10 @@
 
         <section class="section" aria-labelledby="dua-heading">
           <div class="dua-card card">
-            <p class="eyebrow">Send a prayer skyward</p>
-            <h2 class="section-heading" id="dua-heading" style="margin-top:5px;color:var(--wine);font-size:23px;font-weight:500">Release a dua lantern</h2>
-            <p class="reveal-instruction">Write a short blessing and watch it float into the night.</p>
-            <div class="color-row" id="lanternColors" aria-label="Choose lantern colour">
-              <button type="button" class="color-choice" data-color="gold" aria-pressed="true">Gold</button>
-              <button type="button" class="color-choice" data-color="burgundy" aria-pressed="false">Burgundy</button>
-              <button type="button" class="color-choice" data-color="rose" aria-pressed="false">Blush rose</button>
-            </div>
-            <div class="preset-row" id="duaPresets" aria-label="Choose a dua">
-              <button type="button" class="preset">Barakah &amp; peace</button>
-              <button type="button" class="preset">Lifelong love</button>
-              <button type="button" class="preset">Joyous journey</button>
-            </div>
-            <div class="dua-entry">
-              <input class="text-input" id="duaInput" type="text" maxlength="60" placeholder="Write a short dua..." aria-label="Your short dua">
-              <button type="button" class="button" id="releaseLantern">Launch</button>
-            </div>
+            <p class="eyebrow">A heartfelt dua</p>
+            <h2 class="section-heading" id="dua-heading" style="margin-top:5px;color:var(--wine);font-size:23px;font-weight:500">A Prayer for the Couple</h2>
+            <p class="dua-copy">May Allah bless Haseen and Nilofar with a life of love, mercy, peace, and barakah.</p>
+            <p class="dua-note">May their home always be filled with joy, kindness, and faith.</p>
           </div>
           <div class="night-sky-card" aria-labelledby="sky-heading">
             <p class="eyebrow" style="color:var(--gold-light)">27 Shawwal 1448 AH · 05 April 2027</p>
@@ -1087,6 +1140,15 @@
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
       }
+      const discoToggle = document.getElementById("discoToggle");
+      discoToggle.addEventListener("click", () => {
+        const isOn = app.classList.toggle("disco-mode");
+        discoToggle.setAttribute("aria-pressed", String(isOn));
+        discoToggle.setAttribute("aria-label", isOn ? "Turn off black and gold celebration lights" : "Turn on black and gold celebration lights");
+        document.getElementById("discoLabel").textContent = isOn ? "Lights on" : "Celebration lights";
+        showToast(isOn ? "Black and gold lights on" : "Classic blush theme restored");
+      });
+
       function launchConfetti() {
         const colors = ["#bd9853", "#ecd39e", "#721c2d", "#e7aab4", "#fff1c8"];
         for (let index = 0; index < 28; index += 1) {
@@ -1166,47 +1228,6 @@
       scratchCanvas.addEventListener("pointercancel", () => { scratching = false; });
       document.getElementById("resetScratch").addEventListener("click", paintScratchFoil);
       paintScratchFoil();
-
-      const lanternStyles = {
-        gold: { color: "#f4e3b8", edge: "#bd9853", ink: "#50121f" },
-        burgundy: { color: "#721c2d", edge: "#ecd39e", ink: "#fff8ed" },
-        rose: { color: "#f1d0d5", edge: "#c87887", ink: "#50121f" }
-      };
-      let lanternColor = "gold";
-      document.querySelectorAll(".color-choice").forEach(button => {
-        button.addEventListener("click", () => {
-          lanternColor = button.dataset.color;
-          document.querySelectorAll(".color-choice").forEach(choice => {
-            choice.setAttribute("aria-pressed", String(choice === button));
-          });
-        });
-      });
-      document.querySelectorAll(".preset").forEach(button => {
-        button.addEventListener("click", () => {
-          document.getElementById("duaInput").value = button.textContent.trim();
-        });
-      });
-      const lanternInput = document.getElementById("duaInput");
-      document.getElementById("releaseLantern").addEventListener("click", () => {
-        const message = lanternInput.value.trim().slice(0, 60) || "Barakah & lifelong joy";
-        const style = lanternStyles[lanternColor];
-        const lantern = document.createElement("div");
-        lantern.className = "floating-lantern";
-        lantern.style.left = `${12 + Math.random() * 68}%`;
-        lantern.style.setProperty("--lantern-color", style.color);
-        lantern.style.setProperty("--lantern-edge", style.edge);
-        lantern.style.setProperty("--lantern-ink", style.ink);
-        const caption = document.createElement("span");
-        caption.className = "floating-message";
-        caption.textContent = message;
-        const body = document.createElement("span");
-        body.className = "floating-body";
-        lantern.append(caption, body);
-        app.appendChild(lantern);
-        window.setTimeout(() => lantern.remove(), 5700);
-        lanternInput.value = "";
-        showToast("Your dua lantern has risen!");
-      });
 
       const litStars = new Set();
       const starConnections = [
